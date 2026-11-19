@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+    # depends_on:
+      # chto-to
+    # volumes:
+    # tut napysat chto-to
