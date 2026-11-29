@@ -1,0 +1,172 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #00ff00;
+    --black: #000700;
+}
+
+p {
+    margin: 20px;
+}
+
+iframe{
+    display: flex;
+    place-self: center;
+    height: auto;
+    aspect-ratio: 16/9;
+    margin: 20px;
+}
+
+html, body {
+    background: var(--black);
+    color: var(--green);
+    font-family: "Press Start 2P", system-ui;
+    min-height: 100%;
+    overflow-wrap: break-word;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    background: var(--black);
+    border-bottom: 1px solid var(--green);
+    z-index: 100;
+}
+
+.site-header .logo {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.site-header .logo:hover {
+    text-decoration: underline;
+}
+
+.site-header .auth-btn {
+    color: var(--green);
+    text-decoration: none;
+    border: 1px solid var(--green);
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+}
+
+.site-header .auth-btn:hover {
+    background: var(--green);
+    color: var(--black);
+}
+
+main {
+    padding: 96px 1rem 2rem;
+    display: block;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.article-card {
+    width: 100%;
+    max-width: 720px;
+    border: 1px solid var(--green);
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+}
+
+.article-card a {
+    display: block;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.article-card a:hover {
+    text-decoration: underline;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 1rem 3rem;
+}
+
+.pagination a,
+.pagination span {
+    min-width: 2.5rem;
+    text-align: center;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 0.4rem 0.8rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.pagination a:hover,
+.pagination span.current {
+    background: var(--green);
+    color: var(--black);
+}
+
+.article-page {
+    padding: 96px 1rem 3rem;
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--green);
+}
+
+.comments-tree {
+    margin-top: 2rem;
+}
+
+.comment {
+    border: 1px solid var(--green);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.comment-meta {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.comment-meta time {
+    margin-left: 0.5rem;
+    opacity: 0.8;
+}
+
+.comment-edited {
+    margin-left: 0.5rem;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.comment-body {
+    line-height: 1.6;
+}
+
+.comment .comment {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    margin-left: 1.5rem;
+}
+

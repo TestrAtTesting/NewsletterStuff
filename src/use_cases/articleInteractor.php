@@ -1,6 +1,6 @@
 <?php
     class ArticleInteractor{
-        public function sendArcticle(){}
+        public function addArcticle($article){}
         public function loadArticlesPerPage($page){}
     }
 ?>
