@@ -1,0 +1,20 @@
+{
+    "name": "you/aggregator",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-dom": "*",
+        "ext-libxml": "*",
+        "ext-mbstring": "*",
+        "symfony/dom-crawler": "^6.4 || ^7.0",
+        "symfony/css-selector": "^6.4 || ^7.0"
+    },
+    "autoload": {
+        "classmap": [
+            "domain/",
+            "interfaces/",
+            "useCases/",
+            "infrastructure/"
+        ]
+    }
+}

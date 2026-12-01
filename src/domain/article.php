@@ -1,11 +1,12 @@
 <?php
+namespace Domain;
 class Article
 {
-    private string $id;
-    private string $sourceUrl;
-    private string $title;
-    private string $content;
-    private \DateTimeImmutable $publishedAt;
+    public string $id;
+    public string $sourceUrl;
+    public string $title;
+    public string $content;
+    public \DateTimeImmutable $publishedAt;
 
     public function __construct(
         $id,

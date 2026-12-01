@@ -1,5 +1,5 @@
 <?php
-class EntityComment
+class Comment
 {
     private const MAX_LENGTH = 2000;
     private int $id;

@@ -79,6 +79,8 @@ main {
     gap: 1.25rem;
 }
 
+
+
 .article-card {
     width: 100%;
     max-width: 720px;
@@ -131,6 +133,13 @@ main {
     padding: 96px 1rem 3rem;
     max-width: 720px;
     margin: 0 auto;
+    color: var(--green);
+}
+
+.article-content a {
+    pointer-events: none;
+    cursor: default;
+    text-decoration: none;
     color: var(--green);
 }
 
@@ -254,3 +263,4 @@ main {
     font-size: 0.65rem;
     padding: 0.9rem 1rem;
 }
+
