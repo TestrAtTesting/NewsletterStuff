@@ -170,3 +170,87 @@ main {
     margin-left: 1.5rem;
 }
 
+.auth-page {
+    padding: 96px 1rem 3rem;
+    margin: 0 auto;
+    max-width: 50vh;
+    min-height: 100vh;    
+}
+
+.tab-radio {
+    display: none;
+}
+
+.auth-box {
+    width: 100%;
+    border: 1px solid var(--green);
+    overflow: hidden;
+}
+
+.auth-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--green);
+}
+
+.auth-tab {
+    flex: 1;
+    text-align: center;
+    padding: 1rem 0.5rem;
+    font-size: 0.7rem;
+    color: var(--green);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+}
+
+.auth-tab:hover {
+    background: rgba(0, 255, 0, 0.1);
+}
+
+#tab-login:checked    ~ .auth-box .auth-tabs label[for="tab-login"],
+#tab-register:checked ~ .auth-box .auth-tabs label[for="tab-register"] {
+    background: var(--green);
+    color: var(--black);
+}
+
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+#tab-login:checked    ~ .auth-box .auth-form-login    { display: flex; }
+#tab-register:checked ~ .auth-box .auth-form-register { display: flex; }
+
+.auth-form input {
+    background: var(--black);
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 0.85rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.65rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-form input::placeholder {
+    color: var(--green);
+    opacity: 0.5;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green);
+}
+
+.auth-form .btn {
+    margin-top: 0.5rem;
+    width: 100%;
+    background-color: var(--green);
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.65rem;
+    padding: 0.9rem 1rem;
+}
