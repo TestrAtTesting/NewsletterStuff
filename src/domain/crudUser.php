@@ -1,8 +1,9 @@
 <?php
-    class CrudUser{
-        public function createUser($id){}
+    interface CrudUser{
+        public function createUser($user){}
         public function findUser($id){}
-        public function updateUser($id){}
-        public function deleteUser($id){}
+        public function findUserViaEmail($email){}
+        public function updateUser($user){}
+        public function deleteUser($user){}
     }
 ?>

@@ -1,8 +1,8 @@
 <?php
-    class CrudComment{
-        public function createComment($id){}
+    interface CrudComment{
+        public function createComment($comment){}
         public function findComment($id){}
-        public function updateComment($id){}
-        public function deleteComment($id){}
+        public function updateComment($comment){}
+        public function deleteComment($comment){}
     }
 ?>
