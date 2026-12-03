@@ -3,36 +3,48 @@ namespace UseCases;
 
 use Domain\Comment;
 use Domain\CommentStorage;
-use Domain\UserStorage;
+use Domain\User;
 
 class CommentInteractor
 {
-    public function __construct(
-        private CommentStorage $commentStorage,
-        private UserStorage $userStorage
-    ) {}
+    public function __construct(private CommentStorage $commentStorage) {}
 
-    public function addComment(int $articleId, int $authorId, ?int $parentId, string $content): Comment
+    public function addComment(int $articleId, string $content, User $author): Comment
     {
-        if (trim($content) == '') {
-            throw new \Exception("Comment cannot be empty");
-        }
-
-        $user = $this->userStorage->findUser($authorId);
-        if ($user == null) {
-            throw new \Exception("User not found");
-        }
-
         $comment = new Comment(
-            0,
-            $articleId,
-            $authorId,
-            $user->name,
-            $parentId,
-            $content,
-            date('Y-m-d H:i:s')
+            id:         0,
+            articleId:  $articleId,
+            authorId:   $author->getId(),
+            authorName: $author->getName(),
+            parentId:   null,
+            content:    trim($content),
+            createdAt:  new \DateTimeImmutable(),
         );
 
         return $this->commentStorage->createComment($comment);
+    }
+
+    public function getTreeForArticle(int $articleId): array
+    {
+        $comments = $this->commentStorage->findByArticleId($articleId);
+
+        $byParent = [];
+        foreach ($comments as $c) {
+            $byParent[$c->getParentId() ?? 0][] = $c;
+        }
+
+        return $this->buildTree($byParent, 0);
+    }
+
+    private function buildTree(array $byParent, int $parentKey): array
+    {
+        $tree = [];
+        foreach ($byParent[$parentKey] ?? [] as $comment) {
+            $tree[] = [
+                'comment'  => $comment,
+                'children' => $this->buildTree($byParent, $comment->getId()),
+            ];
+        }
+        return $tree;
     }
 }

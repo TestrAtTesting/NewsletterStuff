@@ -143,6 +143,12 @@ main {
     color: var(--green);
 }
 
+textarea {
+    border: 1px solid var(--green);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
 .comments-tree {
     margin-top: 2rem;
 }
@@ -264,3 +270,110 @@ main {
     padding: 0.9rem 1rem;
 }
 
+/* ============================================================
+   Comment form  — высокая специфичность, чтобы не перебивалось
+   ============================================================ */
+
+main.article-page .comment-form {
+    margin: 2rem 0 1.5rem;
+}
+
+main.article-page .comment-form form {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    gap: 0 !important;
+    border: 3px solid #3aa856 !important;
+    border-radius: 0 !important;
+    background: #0e0e0e !important;
+    box-shadow: 4px 4px 0 rgba(58, 168, 86, 0.25);
+    padding: 0 !important;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+main.article-page .comment-form form:focus-within {
+    border-color: #4ade80 !important;
+    box-shadow: 4px 4px 0 rgba(74, 222, 128, 0.40);
+}
+
+main.article-page .comment-form form > textarea {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 3.5rem;
+    max-height: 12rem;
+    padding: 1rem 1.1rem !important;
+    border: 0 !important;
+    outline: 0 !important;
+    resize: vertical !important;
+    background: transparent !important;
+    color: #e6f2e8 !important;
+    font-family: inherit !important;
+    font-size: 0.80rem !important;
+    line-height: 1.6 !important;
+    box-sizing: border-box !important;
+}
+
+main.article-page .comment-form form > textarea::placeholder {
+    color: #6b7a6f;
+    opacity: 1;
+}
+
+main.article-page .comment-form form > .btn {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    margin: .75rem !important;
+    padding: .9rem 1.4rem !important;
+    border: 3px solid #3aa856 !important;
+    border-radius: 0 !important;
+    background: #1a2a1e !important;
+    color: #c8e6c9 !important;
+    font-family: inherit !important;
+    font-size: 0.70rem !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+main.article-page .comment-form form > .btn:hover {
+    background: #254a2e !important;
+    border-color: #4ade80 !important;
+    color: #eaffea !important;
+}
+
+main.article-page .comment-form form > .btn:active {
+    transform: translate(1px, 1px);
+}
+
+main.article-page .comment-login-prompt {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    border: 3px dashed #3aa856;
+    border-radius: 0;
+    background: #0e0e0e;
+    color: #c8e6c9;
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+main.article-page .comment-login-prompt a {
+    color: #4ade80;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    main.article-page .comment-form form {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    main.article-page .comment-form form > textarea {
+        padding: .9rem 1rem !important;
+    }
+    main.article-page .comment-form form > .btn {
+        align-self: stretch !important;
+        margin: 0 !important;
+        padding: 1rem !important;
+        border: 0 !important;
+        border-top: 3px solid #3aa856 !important;
+    }
+}

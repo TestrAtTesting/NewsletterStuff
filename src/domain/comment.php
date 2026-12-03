@@ -60,4 +60,16 @@ class Comment
     public function getParentId(){return $this->parentId;}
     public function getContent(){return $this->content;}
     public function getCreatedAt(){return $this->createdAt;}
+    public function withId(int $id): self
+    {
+        return new self(
+            id: $this->id,
+            articleId: $this->articleId,
+            authorId: $this->authorId,
+            authorName: $this->authorName,
+            parentId: $this->parentId,
+            content: $this->content,
+            createdAt: $this->createdAt,
+        );
+    }
 }

@@ -21,9 +21,10 @@ class ArticleInteractor
             str_ends_with($host, 'stopgame.ru')  => ['StopGame', '_content_1kppv_13', [
                 '.game-link .icon',
                 '._video-wrapper_1kppv_321',
+                '._image-wrapper_1kppv_177',
                 '._read-more_1kppv_1986',
             ]],
-            str_ends_with($host, 'igromania.ru') => ['Igromania', 'TextContent_text__BydqR', ['TextContent_text__BydqR']],
+            str_ends_with($host, 'igromania.ru') => ['Igromania', 'TextContent_text__BydqR', []],
             default => throw new \DomainException("Unsupported source: {$host}"),
         };
 
