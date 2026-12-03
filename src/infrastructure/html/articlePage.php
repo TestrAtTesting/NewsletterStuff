@@ -5,6 +5,8 @@ use Domain\Article;
 use Infrastructure\DBAccessSQL;
 use Interfaces\DBArticleAdapter;
 use UseCases\ArticleInteractor;
+use UseCases\UserInteractor;
+use Interfaces\DBUserAdapter;
 
 function h(?string $s): string
 {
@@ -29,9 +31,21 @@ $db = new DBAccessSQL(
 );
 
 $stub = static fn () => throw new \LogicException('Read-only page');
-$interactor = new ArticleInteractor(new DBArticleAdapter($db), $stub, $stub, $stub);
+$articleInteractor = new ArticleInteractor(new DBArticleAdapter($db), $stub, $stub, $stub);
 
-$article = $interactor->findArticle($id) ?? notFound();
+$article = $articleInteractor->findArticle($id) ?? notFound();
+
+$userInteractor = new UserInteractor(new DBUserAdapter($db));
+$currentUser = null;
+
+if (isset($_SESSION['login'], $_SESSION['password'])) {
+    $currentUser = $userInteractor->attemptSessionLogin($_SESSION['login'], $_SESSION['password']);
+    if ($currentUser == null) {
+        $_SESSION = [];
+    } else {
+        $_SESSION['user'] = $currentUser;
+    }
+}
 ?>
 <!doctype html>
 <html lang="ru">
@@ -69,6 +83,7 @@ $article = $interactor->findArticle($id) ?? notFound();
     <div class="article-actions">
         <a href="/commentsPage.php?id=<?= $article->getId() ?>" class="btn">Показать комментарии</a>
     </div>
+    <p><?php echo $currentUser?></p>
 </main>
 
 </body>
