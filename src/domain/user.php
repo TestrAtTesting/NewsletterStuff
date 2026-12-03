@@ -1,4 +1,5 @@
 <?php
+namespace Domain;
 class User
 {
     private int $id;
@@ -28,4 +29,10 @@ class User
             throw new \InvalidArgumentException('Password cannot be empty');
         }
     }
+    public function getId(){return $this->id;}
+    public function getEmail(){return $this->email;}
+    public function getPassword(){return $this->password;}
+    public function getName(){return $this->name;}
+    public function getIsAdmin(){return $this->isAdmin;}
+    
 }

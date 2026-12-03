@@ -5,5 +5,43 @@ services:
       - "80:80"
     # depends_on:
       # chto-to
-    # volumes:
-    # tut napysat chto-to
+    volumes:
+      - ./src/infrastructure/html:/var/www/html/
+      - ./src/infrastructure/:/var/www/html/src/infrastructure/
+      - ./src/domain/:/var/www/html/src/domain/
+      - ./src/interfaces:/var/www/html/src/interfaces/
+      - ./src/useCases/:/var/www/html/src/useCases/
+      - /var/www/html/vendor
+  
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: appDB
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  cron:
+    build: .
+    command: sh -c "php /var/www/html/cron.php && supercronic /var/www/html/crontab"
+    volumes:
+      - /var/www/html/vendor
+    environment:
+      DB_HOST: db
+      DB_NAME: appDB
+      DB_USER: user
+      DB_PASSWORD: password
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

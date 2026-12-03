@@ -1,9 +1,44 @@
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Domain\Article;
+use Infrastructure\DBAccessSQL;
+use Interfaces\DBArticleAdapter;
+use UseCases\ArticleInteractor;
+
+function h(?string $s): string
+{
+    return htmlspecialchars($s ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function notFound(): never
+{
+    http_response_code(404);
+    exit('Article not found');
+}
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: 0;
+if ($id < 1) {
+    notFound();
+}
+
+$db = new DBAccessSQL(
+    sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', getenv('DB_HOST') ?: 'db', getenv('DB_NAME') ?: 'appDB'),
+    getenv('DB_USER') ?: 'user',
+    getenv('DB_PASSWORD') ?: 'password',
+);
+
+$stub = static fn () => throw new \LogicException('Read-only page');
+$interactor = new ArticleInteractor(new DBArticleAdapter($db), $stub, $stub, $stub);
+
+$article = $interactor->findArticle($id) ?? notFound();
+?>
 <!doctype html>
 <html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Заголовок статьи — News Aggregator</title>
+    <title><?= h($article->getTitle()) ?> — News Aggregator</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,50 +52,20 @@
 </header>
 
 <main class="article-page">
-
-    <h1 class="article-title">
-        Заголовок статьи, который может быть достаточно длинным и переносится на несколько строк
-    </h1>
+    <h1 class="article-title"><?= h($article->getTitle()) ?></h1>
 
     <p class="article-meta">
-        <a href="#" target="_blank" rel="noopener noreferrer">Источник</a>
+        <a href="<?= h($article->getUrl()) ?>" target="_blank" rel="noopener noreferrer">Источник</a>
     </p>
 
     <div class="article-content">
-        <p>
-            eeeeeeeee
-        </p>
-
-        <p>
-            eeeeeeeeeee eeeeeeeeee eeeeeeeeeeeeeee eeeeeeeeeeee eeeeeeeeeeeeeee eeeeeeeeeeeeeeeee eeeeeeeeeeeeeeee eeeeeeeeeeeee eeeeeeeeeeee eeeeeeeeeeeee eeeeeeeeeeeeee eeeeeeeeeee eeeeeeeeeeeeeeeee eeeeeeeeeee
-        </p>
-
-        <iframe
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-            title="Youtube"
-            allowfullscreen></iframe>
-
-        <iframe
-            src="https://vk.com/video_ext.php?oid=-1&id=456239017&hash=example"
-            title="vk video"
-            allowfullscreen></iframe>
-
-        <blockquote class="twitter-tweet">
-            <p>twitter (@example)
-            <a href="https://x.com/example/status/1"></a>
-        </blockquote>
-
-        <p>
-            tttttttttttttttt
-        </p>
+        <?= $article->getContent() ?>
     </div>
 
     <div class="article-actions">
-        <a href="/article/1/comments" class="btn">Показать комментарии</a>
+        <a href="/commentsPage.php?id=<?= $article->getId() ?>" class="btn">Показать комментарии</a>
     </div>
-
 </main>
 
 </body>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </html>

@@ -1,4 +1,5 @@
 <?php
+namespace Domain;
     interface UserStorage{
         public function createUser($user);
         public function findUser($id);

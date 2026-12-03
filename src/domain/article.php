@@ -2,11 +2,11 @@
 namespace Domain;
 class Article
 {
-    public string $id;
-    public string $sourceUrl;
-    public string $title;
-    public string $content;
-    public \DateTimeImmutable $publishedAt;
+    private string $id;
+    private string $sourceUrl;
+    private string $title;
+    private string $content;
+    private \DateTimeImmutable $publishedAt;
 
     public function __construct(
         $id,
@@ -33,4 +33,9 @@ class Article
         $this->content = $content;
         $this->publishedAt = $publishedAt;
     }
+    public function getId(){return $this->id;}
+    public function getUrl(){return $this->sourceUrl;}
+    public function getTitle(){return $this->title;}
+    public function getContent(){return $this->content;}
+    public function getPublishedAt(){return $this->publishedAt;}
 }

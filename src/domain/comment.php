@@ -1,4 +1,5 @@
 <?php
+namespace Domain;
 class Comment
 {
     private const MAX_LENGTH = 2000;
@@ -52,4 +53,11 @@ class Comment
         $this->content = $content;
         $this->createdAt = $createdAt;
     }
+    public function getId(){return $this->id;}
+    public function getArtcleId(){return $this->articleId;}
+    public function getAuthorId(){return $this->authorId;}
+    public function getAuthorName(){return $this->authorName;}
+    public function getParentId(){return $this->parentId;}
+    public function getContent(){return $this->content;}
+    public function getCreatedAt(){return $this->createdAt;}
 }

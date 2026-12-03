@@ -11,10 +11,10 @@
     },
     "autoload": {
         "classmap": [
-            "domain/",
-            "interfaces/",
-            "useCases/",
-            "infrastructure/"
+            "src/domain/",
+            "src/interfaces/",
+            "src/useCases/",
+            "src/infrastructure/"
         ]
     }
 }

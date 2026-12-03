@@ -1,10 +1,13 @@
 <?php
 namespace Domain;
 
-interface ArticleStorage{
-        public function createArticle($article);
-        public function findArticle($id);
-        public function findArticleViaUrl($url);
-        public function updateArticle($article);
-        public function deleteArticle($article);
+interface ArticleStorage
+{
+    public function createArticle(Article $article): void;
+    public function findArticle(string $id): ?Article;
+    public function findPublished(int $limit, int $offset): array;
+    public function countPublished(): int;
+    public function existsByUrl(string $url): bool;
+    public function getArticlesFromPage(int $page, int $perPage): array;
+    public function countArticles(): int;
 }
