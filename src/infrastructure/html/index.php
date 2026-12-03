@@ -1,9 +1,13 @@
 <?php
+session_start();
 require __DIR__ . '/vendor/autoload.php';
 
+use Domain\Article;
 use Infrastructure\DBAccessSQL;
 use Interfaces\DBArticleAdapter;
+use Interfaces\DBUserAdapter;
 use UseCases\ArticleInteractor;
+use UseCases\UserInteractor;
 
 function h(?string $s): string
 {
@@ -16,13 +20,24 @@ $db = new DBAccessSQL(
     getenv('DB_PASSWORD') ?: 'password',
 );
 
-$stub = static fn () => throw new \LogicException('Read-only page');
+$userInteractor = new UserInteractor(new DBUserAdapter($db));
+$currentUser    = null;
 
-$interactor = new ArticleInteractor(new DBArticleAdapter($db), $stub, $stub, $stub);
+if (isset($_SESSION['login'], $_SESSION['password'])) {
+    $currentUser = $userInteractor->attemptSessionLogin($_SESSION['login'], $_SESSION['password']);
+    if ($currentUser === null) {
+        $_SESSION = [];
+    } else {
+        $_SESSION['user'] = $currentUser;
+    }
+}
+
+$stub = static fn () => throw new \LogicException('Read-only page');
+$articleInteractor = new ArticleInteractor(new DBArticleAdapter($db), $stub, $stub, $stub);
 
 $page       = max(1, (int) ($_GET['page'] ?? 1));
-$articles   = $interactor->getArticlesFromPage($page);
-$totalPages = $interactor->getTotalPages();
+$articles   = $articleInteractor->getArticlesFromPage($page);
+$totalPages = $articleInteractor->getTotalPages();
 ?>
 <!doctype html>
 <html lang="ru">
@@ -39,12 +54,16 @@ $totalPages = $interactor->getTotalPages();
 
 <header class="site-header">
     <a href="/index.php" class="logo">АГРЕГАТОР</a>
-    <a href="/signUpLogInPage.php" class="auth-btn">Вход/Регистрация</a>
+    <?php if ($currentUser !== null): ?>
+        <span class="user-name"><?= h($currentUser->getName()) ?></span>
+    <?php else: ?>
+        <a href="/signUpLogInPage.php" class="auth-btn">Вход/Регистрация</a>
+    <?php endif ?>
 </header>
 
 <main class="article-page">
     <?php if (!$articles): ?><p class="empty">Пока нет статей. Запустите сборщик.</p><?php endif ?>
-    <?php foreach ($articles as $article): ?>
+    <?php foreach ($articles as $article): /** @var Article $article */ ?>
         <article class="article-card">
             <a href="/articlePage.php?id=<?= $article->getId() ?>"><?= h($article->getTitle()) ?></a>
         </article>

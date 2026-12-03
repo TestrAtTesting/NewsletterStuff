@@ -15,24 +15,35 @@ class User
         $name,
         $isAdmin = false
     ) {
-        if ($id === null) {
-            throw new \InvalidArgumentException('User id cannot be empty');
-        }
-        if ($email === null) {
+        if ($email == '') {
             throw new \InvalidArgumentException('Email cannot be empty');
         }
-        $len = mb_strlen(trim($name));
-        if ($len < 2 || $len > 50) {
+        if ($name == '') {
             throw new \InvalidArgumentException('Display name must be 2–50 characters');
         }
-        if ($password === '') {
+        if ($password == '') {
             throw new \InvalidArgumentException('Password cannot be empty');
         }
+        $this->id = $id;
+        $this->name = $name;
+        $this->email = $email;
+        $this->password = $password;
+        $this->isAdmin  = $isAdmin;
     }
     public function getId(){return $this->id;}
     public function getEmail(){return $this->email;}
     public function getPassword(){return $this->password;}
     public function getName(){return $this->name;}
     public function getIsAdmin(){return $this->isAdmin;}
+    public function withId(int $id): self
+    {
+        return new self(
+            id:       $id,
+            name:     $this->name,
+            email:    $this->email,
+            password: $this->password,
+            isAdmin:  $this->isAdmin,
+        );
+    }
     
 }
