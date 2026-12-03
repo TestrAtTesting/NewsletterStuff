@@ -103,7 +103,6 @@ $tree = (new CommentInteractor(new DBCommentAdapter($db)))->getTreeForArticle($a
     <a href="/index.php" class="logo">АГРЕГАТОР</a>
     <?php if ($currentUser !== null): ?>
         <span class="user-name"><?= h($currentUser->getName()) ?></span>
-        <a href="/logout.php" class="auth-btn">Выйти</a>
     <?php else: ?>
         <a href="/signUpLogInPage.php" class="auth-btn">Вход/Регистрация</a>
     <?php endif ?>

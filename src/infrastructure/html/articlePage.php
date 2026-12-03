@@ -48,7 +48,11 @@ $article = $interactor->findArticle($id) ?? notFound();
 
 <header class="site-header">
     <a href="/index.php" class="logo">АГРЕГАТОР</a>
-    <a href="/signUpLogInPage.php" class="auth-btn">Вход/Регистрация</a>
+    <?php if ($currentUser !== null): ?>
+        <span class="user-name"><?= h($currentUser->getName()) ?></span>
+    <?php else: ?>
+        <a href="/signUpLogInPage.php" class="auth-btn">Вход/Регистрация</a>
+    <?php endif ?>
 </header>
 
 <main class="article-page">
