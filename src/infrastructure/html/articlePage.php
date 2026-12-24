@@ -8,6 +8,8 @@ use UseCases\ArticleInteractor;
 use UseCases\UserInteractor;
 use Interfaces\DBUserAdapter;
 
+
+
 function h(?string $s): string
 {
     return htmlspecialchars($s ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -37,6 +39,14 @@ $article = $articleInteractor->findArticle($id) ?? notFound();
 
 $userInteractor = new UserInteractor(new DBUserAdapter($db));
 $currentUser = null;
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start([
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Lax',
+        'cookie_secure' => !empty($_SERVER['HTTPS']),
+    ]);
+}
 
 if (isset($_SESSION['login'], $_SESSION['password'])) {
     $currentUser = $userInteractor->attemptSessionLogin($_SESSION['login'], $_SESSION['password']);
