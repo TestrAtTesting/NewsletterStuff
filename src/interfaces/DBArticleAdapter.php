@@ -84,4 +84,30 @@ class DBArticleAdapter implements ArticleStorage
                 : new \DateTimeImmutable(),
         );
     }
+
+    public function updateArticle(Article $article): void {
+        $this->db->execute(
+            'UPDATE articles SET
+                sourceUrl = ?,
+                title = ?,
+                content = ?,
+                publishedAt = ?,
+            WHERE id = (?)',
+            [
+                $article->getUrl(),
+                $$article->getTitle(),
+                $$article->getContent(),
+                $$article->getPublishedAt(),
+                $$article->getId()
+            ],
+        );
+    }
+
+    public function deleteArticle(string $id): void {
+        $this->db->execute(
+            'DELETE FROM articles
+            WHERE id = (?)',
+            [$id],
+        );
+    }
 }

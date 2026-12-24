@@ -72,10 +72,10 @@ class DBUserAdapter implements UserStorage
                 isAdmin = ?,
             WHERE id = (?)',
             [
-                $user->getName()
-                $user->getEmail()
-                $user->getPassword()
-                $user->getIsAdmin()
+                $user->getName(),
+                $user->getEmail(),
+                $user->getPassword(),
+                $user->getIsAdmin(),
                 $user->getId()
             ],
         ); 

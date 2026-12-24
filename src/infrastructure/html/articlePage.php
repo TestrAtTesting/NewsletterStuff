@@ -93,7 +93,6 @@ if (isset($_SESSION['login'], $_SESSION['password'])) {
     <div class="article-actions">
         <a href="/commentsPage.php?id=<?= $article->getId() ?>" class="btn">Показать комментарии</a>
     </div>
-    <p><?php echo $currentUser?></p>
 </main>
 
 </body>

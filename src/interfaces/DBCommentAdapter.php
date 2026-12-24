@@ -14,7 +14,7 @@ class DBCommentAdapter implements CommentStorage
             'INSERT INTO comments (articleId, authorId, authorName, parentId, content, createdAt)
              VALUES (?, ?, ?, ?, ?, ?)',
             [
-                $comment->getArtcleId(),
+                $comment->getArticleId(),
                 $comment->getAuthorId(),
                 $comment->getAuthorName(),
                 $comment->getParentId(),

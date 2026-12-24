@@ -54,7 +54,7 @@ class Comment
         $this->createdAt = $createdAt;
     }
     public function getId(){return $this->id;}
-    public function getArtcleId(){return $this->articleId;}
+    public function getArticleId(){return $this->articleId;}
     public function getAuthorId(){return $this->authorId;}
     public function getAuthorName(){return $this->authorName;}
     public function getParentId(){return $this->parentId;}
