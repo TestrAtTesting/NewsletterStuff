@@ -30,6 +30,10 @@ class UserInteractor
         if ($this->userStorage->findUserViaEmail($email) != null) {
             throw new \DomainException('Пользователь с таким логином уже существует');
         }
+        if (strlen($name) < 2 || strlen($name) > 50) {
+            throw new \DomainException('Длина имени должна быть между 2 и 50');
+        }
+        
 
         $user = new User(id: 0, email: $email, password: $password, name: $name);
         return $this->userStorage->createUser($user);
