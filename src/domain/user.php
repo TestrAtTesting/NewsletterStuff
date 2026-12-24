@@ -18,7 +18,7 @@ class User
         if ($email == '') {
             throw new \InvalidArgumentException('Email cannot be empty');
         }
-        if ($name == '') {
+        if (strlen($name) < 2 || strlen($name) > 50) {
             throw new \InvalidArgumentException('Display name must be 2–50 characters');
         }
         if ($password == '') {

@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL,
     isAdmin BOOLEAN NOT NULL,
     CONSTRAINT chk_users_name_len
-        CHECK (CHAR_LENGTH(name) BETWEEN 10 AND 50),
+        CHECK (CHAR_LENGTH(name) BETWEEN 2 AND 50),
     PRIMARY KEY (ID)
 );
 
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS comments (
     createdAt TIMESTAMP,
     PRIMARY KEY (id),
     CONSTRAINT chk_comments_author_name_len
-        CHECK (CHAR_LENGTH(authorName) BETWEEN 10 AND 50),
+        CHECK (CHAR_LENGTH(authorName) BETWEEN 2 AND 50),
     CONSTRAINT fk_comments_articles
         FOREIGN KEY (articleId) REFERENCES articles(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
