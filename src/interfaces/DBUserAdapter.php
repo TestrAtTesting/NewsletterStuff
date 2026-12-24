@@ -56,8 +56,29 @@ class DBUserAdapter implements UserStorage
         return $row;
     }
 
-    public function deleteUser($user){}
+    public function deleteUser($user){
+        $this->db->execute(
+            'DELETE FROM users WHERE id = (?)',
+            [$user->getId()],
+        ); 
+    }
 
-    public function updateUser($user){}
+    public function updateUser($user){
+        $this->db->execute(
+            'UPDATE users SET
+                name = ?,
+                email = ?,
+                password = ?,
+                isAdmin = ?,
+            WHERE id = (?)',
+            [
+                $user->getName()
+                $user->getEmail()
+                $user->getPassword()
+                $user->getIsAdmin()
+                $user->getId()
+            ],
+        ); 
+    }
 
 }

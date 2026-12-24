@@ -47,12 +47,34 @@ class DBCommentAdapter implements CommentStorage
 
     public function updateComment(Comment $comment): void
     {
-// TODO
+        $this->db->execute(
+            'UPDATE comments SET
+            articleId = (?),
+            authorId = (?),
+            authorName = (?),
+            parentId = (?),
+            content = (?),
+            createdAt = (?)
+            WHERE id = (?)',
+            [
+                $comment->getArticleId(),
+                $comment->getAuthorId(),
+                $comment->getAuthorName(),
+                $comment->getParentId(),
+                $comment->getContent(),
+                $comment->getCreatedAt(),
+                $comment->getId()
+            ],
+        );
     }
 
     public function deleteComment(Comment $comment): void
     {
-        // TODO
+        $this->db->execute(
+            'DELETE FROM comments WHERE
+             id = (?)',
+            [$comment->getId()],
+        );
     }
 
     private function hydrate(array $row): Comment
