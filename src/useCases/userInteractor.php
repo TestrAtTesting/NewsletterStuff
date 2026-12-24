@@ -12,7 +12,7 @@ class UserInteractor
     {
         $row = $this->userStorage->findUserViaEmail(trim($email));
 
-        if ($row === null || !($row['password'] == $password)) {
+        if ($row == null || !hash_equals($row['password'], $password)) {
             throw new \DomainException('Неверный логин или пароль');
         }
 

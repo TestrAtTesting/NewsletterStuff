@@ -19,7 +19,6 @@ function h(?string $s): string
 function renderCommentTree(array $tree): void
 {
     foreach ($tree as $node) {
-        /** @var Comment $c */
         $c = $node['comment'];
         echo '<div class="comment">';
         echo '<div class="comment-meta">';

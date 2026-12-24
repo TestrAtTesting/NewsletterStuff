@@ -12,13 +12,13 @@ class CommentInteractor
     public function addComment(int $articleId, string $content, User $author): Comment
     {
         $comment = new Comment(
-            id:         0,
-            articleId:  $articleId,
-            authorId:   $author->getId(),
+            id: 0,
+            articleId: $articleId,
+            authorId: $author->getId(),
             authorName: $author->getName(),
-            parentId:   null,
-            content:    trim($content),
-            createdAt:  new \DateTimeImmutable(),
+            parentId: null,
+            content: trim($content),
+            createdAt: new \DateTimeImmutable(),
         );
 
         return $this->commentStorage->createComment($comment);
