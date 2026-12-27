@@ -31,8 +31,16 @@ class ArticleInteractor
 
         [$title, $content] = ($this->extractArticle)($html, ".{$class}", $excludes);
 
+        if (!$title) {
+            throw new \RuntimeException("Empty title for {$url}");
+        }
+
         if (trim(strip_tags($content)) == '') {
             throw new \RuntimeException("Empty content for {$url}");
+        }
+
+        if (str_contains($url, '#comments')){
+            throw new \RuntimeException("{$url} is a comments page");
         }
 
         $article = new Article(
@@ -42,14 +50,6 @@ class ArticleInteractor
             content: $content,
             publishedAt: $now
         );
-
-        if ($title) {
-            throw new \RuntimeException("Empty content for {$url}");
-        }
-
-        if (str_contains($url, '#comments')){
-            throw new \RuntimeException("{$url} is a comments page");
-        }
 
         $this->articleStorage->createArticle($article);
         return $article;
