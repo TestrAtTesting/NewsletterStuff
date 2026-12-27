@@ -60,10 +60,10 @@ class Comment
     public function getParentId(){return $this->parentId;}
     public function getContent(){return $this->content;}
     public function getCreatedAt(){return $this->createdAt;}
-    public function withId(int $id): self
+    public function withId(int $newId): self
     {
         return new self(
-            id: $id,
+            id: $newId,
             articleId: $this->articleId,
             authorId: $this->authorId,
             authorName: $this->authorName,

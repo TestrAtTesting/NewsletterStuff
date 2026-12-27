@@ -18,7 +18,7 @@ class CommentInteractor
             authorName: $author->getName(),
             parentId: null,
             content: trim($content),
-            createdAt: new \DateTimeImmutable(),
+            createdAt: new \DateTimeImmutable('now', new \DateTimeZone('Europe/Moscow')),
         );
 
         return $this->commentStorage->createComment($comment);

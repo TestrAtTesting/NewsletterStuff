@@ -35,8 +35,8 @@ if (isset($_SESSION['login'], $_SESSION['password'])) {
 $stub = static fn () => throw new \LogicException('Read-only page');
 $articleInteractor = new ArticleInteractor(new DBArticleAdapter($db), $stub, $stub, $stub);
 
-$page       = max(1, (int) ($_GET['page'] ?? 1));
-$articles   = $articleInteractor->getArticlesFromPage($page);
+$page = max(1, (int) ($_GET['page'] ?? 1));
+$articles = $articleInteractor->getArticlesFromPage($page);
 $totalPages = $articleInteractor->getTotalPages();
 ?>
 <!doctype html>
@@ -44,7 +44,7 @@ $totalPages = $articleInteractor->getTotalPages();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>News Aggregator — страница <?= $page ?></title>
+    <title>Агрегатор — страница <?= $page ?></title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@ $totalPages = $articleInteractor->getTotalPages();
 
 <main class="article-page">
     <?php if (!$articles): ?><p class="empty">Пока нет статей. Запустите сборщик.</p><?php endif ?>
-    <?php foreach ($articles as $article): /** @var Article $article */ ?>
+    <?php foreach ($articles as $article):?>
         <article class="article-card">
             <a href="/articlePage.php?id=<?= $article->getId() ?>"><?= h($article->getTitle()) ?></a>
         </article>

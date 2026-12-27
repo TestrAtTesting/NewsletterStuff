@@ -57,9 +57,9 @@ if ($articleId < 1) {
     exit('Article not found');
 }
 
-$stub              = static fn () => throw new \LogicException('Read-only page');
+$stub  = static fn () => throw new \LogicException('Read-only page');
 $articleInteractor = new ArticleInteractor(new DBArticleAdapter($db), $stub, $stub, $stub);
-$article           = $articleInteractor->findArticle($articleId);
+$article = $articleInteractor->findArticle($articleId);
 
 if ($article === null) {
     http_response_code(404);
@@ -142,7 +142,7 @@ $tree = (new CommentInteractor(new DBCommentAdapter($db)))->getTreeForArticle($a
     </div>
 
     <div class="article-actions">
-        <a href="/articlePage.php?id=<?= $article->getId() ?>" class="btn">← К статье</a>
+        <a href="/articlePage.php?id=<?= $article->getId() ?>" class="btn"><- К статье</a>
     </div>
 
 </main>

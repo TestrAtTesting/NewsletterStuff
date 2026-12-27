@@ -16,7 +16,6 @@ class ArticleInteractor
     public function addArticle(string $url, string $html, \DateTimeImmutable $now): Article
     {
         $host = parse_url($url, PHP_URL_HOST) ?? '';
-        $time;
 
         [$name, $class, $excludes] = match (true) {
             str_ends_with($host, 'stopgame.ru') => ['StopGame', '_content_bquty_13', [
