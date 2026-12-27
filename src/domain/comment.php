@@ -63,7 +63,7 @@ class Comment
     public function withId(int $id): self
     {
         return new self(
-            id: $this->id,
+            id: $id,
             articleId: $this->articleId,
             authorId: $this->authorId,
             authorName: $this->authorName,
