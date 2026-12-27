@@ -21,9 +21,8 @@ class ArticleInteractor
         [$name, $class, $excludes] = match (true) {
             str_ends_with($host, 'stopgame.ru') => ['StopGame', '_content_bquty_13', [
                 '.game-link .icon',
-                '[class*="._video-wrapper_"]',
-                '[class*="._image-wrapper_"]',
-                '_read-more_bquty_1989',
+                '_gallery-wrapper_bquty_97 _full-width_bquty_131',
+                '_read-more_bquty_1989 _text-width_bquty_115',
             ]],
             str_ends_with($host, 'igromania.ru') => ['Igromania', 'TextContent_text__BydqR', ['h3']],
             default => throw new \DomainException("Unsupported source: {$host}"),
