@@ -36,7 +36,7 @@ $sources = [
 
 $saved = $interactor->ingestLatest(
     $sources,
-    5,
+    15,
     new \DateTimeImmutable('now', new \DateTimeZone('UTC'))
 );
 
