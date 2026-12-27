@@ -16,15 +16,16 @@ class ArticleInteractor
     public function addArticle(string $url, string $html, \DateTimeImmutable $now): Article
     {
         $host = parse_url($url, PHP_URL_HOST) ?? '';
+        $time;
 
         [$name, $class, $excludes] = match (true) {
-            str_ends_with($host, 'stopgame.ru')  => ['StopGame', '_content_1kppv_13', [
+            str_ends_with($host, 'stopgame.ru') => ['StopGame', '_content_bquty_13', [
                 '.game-link .icon',
-                '._video-wrapper_1kppv_321',
-                '._image-wrapper_1kppv_177',
-                '._read-more_1kppv_1986',
+                '[class*="._video-wrapper_"]',
+                '[class*="._image-wrapper_"]',
+                '[class*="._read-more_"]',
             ]],
-            str_ends_with($host, 'igromania.ru') => ['Igromania', 'TextContent_text__BydqR', []],
+            str_ends_with($host, 'igromania.ru') => ['Igromania', 'TextContent_text__BydqR', ['h3']],
             default => throw new \DomainException("Unsupported source: {$host}"),
         };
 
@@ -41,6 +42,14 @@ class ArticleInteractor
             content: $content,
             publishedAt: $now
         );
+
+        if ($title) {
+            throw new \RuntimeException("Empty content for {$url}");
+        }
+
+        if (str_contains($url, '#comments')){
+            throw new \RuntimeException("{$url} is a comments page");
+        }
 
         $this->articleStorage->createArticle($article);
         return $article;
@@ -105,5 +114,5 @@ class ArticleInteractor
     }
 
 
-    
+
 }
