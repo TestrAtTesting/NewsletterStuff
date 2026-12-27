@@ -23,7 +23,7 @@ class ArticleInteractor
                 '.game-link .icon',
                 '[class*="._video-wrapper_"]',
                 '[class*="._image-wrapper_"]',
-                '[class*="._read-more_"]',
+                '_read-more_bquty_1989',
             ]],
             str_ends_with($host, 'igromania.ru') => ['Igromania', 'TextContent_text__BydqR', ['h3']],
             default => throw new \DomainException("Unsupported source: {$host}"),
